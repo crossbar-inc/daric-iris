@@ -4,6 +4,8 @@ version = "0.1.11"
 description = "IRIS Fusion: automatic, source-traceable inspection fusion of changing-illumination chip recordings"
 readme = "README.md"
 requires-python = "==3.12.*"
+license = "MIT"
+license-files = ["packaging/licenses/IRIS-Fusion-MIT.txt"]
 # Runtime dependencies are pinned exactly (r3 §5.1). Do not float them.
 dependencies = [
     "numpy==2.5.3",

@@ -39,7 +39,7 @@ uv run python tools/native_licenses.py --check
 uv build --wheel
 ```
 
-The test suite includes unit, synthetic integration and viewer tests. Browser tests may require locally installed Edge or Chrome. Some native-window checks require an interactive desktop. Tests generate their own data. The Python wheel needs the matching locally built `iris-native` dependency; the checkout and lockfile are the source installation path.
+The test suite includes unit, synthetic integration and viewer tests. Viewer tests use locally installed Edge and Chrome. Two display-rotation tests require the FFmpeg CLI on PATH. Some native-window checks require an interactive desktop. Tests generate their own data. The Python wheel needs the matching locally built `iris-native` dependency; the checkout and lockfile are the source installation path.
 
 To build an installer, start from a clean local checkout at a release tag, use a system-installed x64 Python 3.12 and install Inno Setup 6 in its standard per-user location. In this directory, run:
 
@@ -60,6 +60,6 @@ If the toolchain, input reader, reference loader or verification fails, see [kno
 | Application / native extension | 0.1.11 / 0.1.0 |
 | Imported | 2026-12-11 |
 | Upstream contributor credits | SH Jo and SHJo, as recorded in the source history |
-| Distribution terms | No project-wide public license was supplied. The native manifest retains `LicenseRef-IRIS-internal`. Third-party terms and notices are preserved in [packaging](packaging/THIRD_PARTY_NOTICES.txt). |
+| Distribution terms | IRIS Fusion and its native extension use the [MIT License](../../LICENSE). Bundled dependencies retain their [third-party licenses](packaging/THIRD_PARTY_NOTICES.txt). |
 
 This import retains the application, native implementation, dependency pins, synthetic fixtures, public tests, packaging and verification tools. It omits private-fixture tests, internal plans, audit evidence, agent handoffs and workstation reports. Distribution-specific changes cover documentation, installer text and branding labels, repository paths and the hygiene hook, and acceptance of both SHA-1 and SHA-256 Git identities in alignment records. Archive test fixtures and the processed-image review tool use the exported `IRIS/` root. The build script accepts a portable Inno compiler path. The movie diagnostics isolate settings and package storage so the supplied movie takes precedence over saved automatic capture preferences. The analysis diagnostic waits for the GUI to open its result before checking source pixels. The Daric checkout's commit is the build identity reported by the application.

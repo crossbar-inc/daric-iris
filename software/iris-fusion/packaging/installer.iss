@@ -1,5 +1,5 @@
 ; IRIS Fusion per-user offline installer (r3 §18.1–§18.3). Build with packaging\build_windows.ps1.
-; Publisher identity and code signing are owner dependencies (audit E-05); this script produces unsigned internal builds.
+; This script builds an unsigned Windows installer.
 
 #ifndef AppVersion
   #define AppVersion "0.1.11"
