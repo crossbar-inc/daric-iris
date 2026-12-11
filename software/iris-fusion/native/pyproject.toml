@@ -7,6 +7,8 @@ name = "iris-native"
 version = "0.1.0"
 description = "Native kernels of IRIS Fusion (IRIS-039): the patch-validation scan of r3 §8.3"
 requires-python = "==3.12.*"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = ["numpy==2.5.3"]
 
 [tool.maturin]

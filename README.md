@@ -6,13 +6,13 @@ Daric is CrossBar's first Secure Processing Unit. Infra-Red, In Situ (IRIS) insp
 
 ## First inspection
 
-1. On Windows x64, clone or extract this repository. From its root, run the following in PowerShell after installing Python 3.12, uv, Rust and the MSVC C++ build tools. [Installation and build instructions](software/iris-fusion/README.md)
+1. On Windows x64, clone or extract this repository. From its root, run the following in PowerShell after installing x64 Python 3.12.10, uv, Rust and the MSVC C++ build tools. [Installation and build instructions](software/iris-fusion/README.md)
    ```powershell
    cd software/iris-fusion
    uv sync --frozen
    uv run iris-fusion
    ```
-2. Verify and extract the [Daric reference ZIP](gds/README.md). Keep its `processed-gds` folder intact.
+2. Verify the checksum and extract the ZIP using the [reference package instructions](gds/README.md). Keep its `processed-gds` folder intact.
 3. Record one field under changing illumination, or generate the [synthetic example](examples/README.md). Select **Movie…** or **PNG images…** in the application.
 4. Choose **Output folder…** and select **Full package (ZIP)** in **Settings** for a reviewable source record. Click **Analyze & Fuse**.
 5. Inspect a feature in the consensus and best-region images. Use the source map and pixel inspector to identify the contributing samples. In **GDS overlay**, open the prepared layout and check the placement against visible landmarks.
@@ -31,4 +31,6 @@ Daric is CrossBar's first Secure Processing Unit. Infra-Red, In Situ (IRIS) insp
 
 ## Distribution and attribution
 
-This checkout is a release candidate for owner review. Public licensing terms for the IRIS software and the Daric reference data await separate approval. Third-party notices accompany the software. See [distribution notices](software/iris-fusion/packaging/THIRD_PARTY_NOTICES.txt), [contribution guidance](CONTRIBUTING.md), [citation metadata](CITATION.cff), [security reporting](SECURITY.md) and [changes](CHANGELOG.md).
+IRIS Fusion and its associated software documentation are available under the [MIT License](LICENSE). The Daric layout data has separate [usage terms](gds/README.md#usage-terms). CrossBar branding is outside the software license. Bundled third-party components retain their own [licenses and notices](software/iris-fusion/packaging/THIRD_PARTY_NOTICES.txt).
+
+See the [contribution guide](CONTRIBUTING.md), [citation metadata](CITATION.cff) and [changelog](CHANGELOG.md).

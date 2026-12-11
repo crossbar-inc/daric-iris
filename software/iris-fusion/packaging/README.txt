@@ -6,5 +6,5 @@ full ZIP to retain per-pixel source maps. For layout comparison, extract the
 Daric reference ZIP separately and select its processed-gds folder.
 
 The application was tested only on Windows. A run package contains the original
-inputs. Review its contents before sharing. Licensing information for bundled
-components is in the licenses folder.
+inputs. Review its contents before sharing. The licenses folder contains the IRIS Fusion MIT
+license (IRIS-Fusion-MIT.txt) and notices for bundled dependencies.

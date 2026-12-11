@@ -3,7 +3,7 @@ name = "iris_native"
 version = "0.1.0"
 edition = "2021"
 description = "Native kernels of IRIS Fusion (IRIS-039): the patch-validation scan of r3 §8.3"
-license = "LicenseRef-IRIS-internal"
+license = "MIT"
 publish = false
 
 [lib]

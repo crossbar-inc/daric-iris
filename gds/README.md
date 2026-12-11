@@ -30,4 +30,8 @@ Expand-Archive -LiteralPath $archive -DestinationPath $destination
 
 In **GDS overlay → Open prepared layout…**, select `processed-gds` inside that destination. Choose a layer or the combined view. IRIS Fusion 0.1.11 reopens the manifest, checks the tile ledger and reconstructed assets, and loads three masks. **Prepare raw GDS…** is a separate workflow for a raw design file.
 
-The ZIP is 24,633,717 bytes, expands to 70,304,088 bytes of file content, and is stored directly in Git. Its [SHA-256 checksum](SHA256SUMS) covers the supplied ZIP byte for byte. This is the first reference package in this repository's Git history. Layer names beyond the numeric pairs, supported chip revisions and public redistribution terms await owner confirmation.
+The ZIP is 24,633,717 bytes, expands to 70,304,088 bytes of file content, and is stored directly in Git. Its [SHA-256 checksum](SHA256SUMS) covers the supplied ZIP byte for byte. This is the first reference package in this repository's Git history. Layer names beyond the numeric pairs and supported chip revisions await owner confirmation.
+
+## Usage terms
+
+The MIT license covers IRIS Fusion software. Public redistribution terms for the Daric layout data have not been specified. Obtain permission from the rights holder before redistributing the reference ZIP, its masks or its tiles.

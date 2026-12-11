@@ -23,6 +23,5 @@ Upstream projects:
   https://github.com/KLayout/klayout
   https://github.com/heitzmann/gdstk
 
-This internal build does not change the IRIS project's license. External
-distribution remains subject to r3 E-01/E-05 review. Windows security controls
-remain enabled; no GPL-enabled FFmpeg or PyAV decoder is included.
+IRIS Fusion is distributed under the MIT License in IRIS-Fusion-MIT.txt.
+The bundled KLayout and GDSTK components retain the terms listed above.
