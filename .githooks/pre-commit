@@ -1,0 +1,2 @@
+#!/bin/sh
+exec python software/iris-fusion/tools/check_repo_hygiene.py --staged

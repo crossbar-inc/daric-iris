@@ -1,0 +1,65 @@
+[project]
+name = "iris-fusion"
+version = "0.1.11"
+description = "IRIS Fusion: automatic, source-traceable inspection fusion of changing-illumination chip recordings"
+readme = "README.md"
+requires-python = "==3.12.*"
+# Runtime dependencies are pinned exactly (r3 §5.1). Do not float them.
+dependencies = [
+    "numpy==2.5.3",
+    "opencv-python-headless==5.0.0.93",
+    "pyside6-essentials==6.11.2",
+    # The native kernels are built from native/ by maturin.
+    "iris-native==0.1.0",
+    # IRIS-065: pinned preparation worker; not imported by the GUI.
+    "klayout==0.30.9",
+    "gdstk==1.0.1",
+]
+
+[project.scripts]
+iris-cli = "iris_cli.main:main"
+
+[project.gui-scripts]
+iris-fusion = "iris_gui.app:main"
+
+[dependency-groups]
+# Test/build tooling. PyAV is a TEST-ONLY cross-check decoder and must never be bundled (r3 §5.1, §18.2).
+dev = [
+    "pytest==9.1.1",
+    "ruff==0.16.10",
+    "av==19.0.1",
+    "pyinstaller==6.22.3",
+    "psutil==7.2.2",
+    "playwright==1.63.0",  # T34 drives the installed Edge/Chrome; test-only, never bundled
+]
+
+[build-system]
+requires = ["hatchling==1.32.4"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/iris_core", "src/iris_gui", "src/iris_worker", "src/iris_cli"]
+
+[tool.uv]
+python-preference = "only-system"
+
+[tool.uv.sources]
+iris-native = { path = "native" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "slow: long-running test",
+    "packaged: exercises the built or installed application",
+]
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+src = ["src", "tests"]
+extend-exclude = ["private_fixtures", "build", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY"]
+ignore = ["E741"]

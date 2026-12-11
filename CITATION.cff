@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Cite the Daric IRIS repository commit you used. Include the processed GDS checksum and IRIS Fusion version in the methods section."
+title: "Daric IRIS"
+type: software
+authors:
+  - name: "CrossBar, Inc."
+repository-code: "https://github.com/crossbar-inc/daric-iris"

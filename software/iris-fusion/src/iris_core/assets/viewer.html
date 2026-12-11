@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IRIS Fusion Package Viewer</title>
+<style>
+  :root { color-scheme: light dark; --bg:#171b20; --panel:#20252b; --text:#e8edf2; --muted:#b4bec9; --accent:#91baff; --warn:#f4c27a; --bad:#ff9c91; --border:#788593; }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg:#f3f5f7; --panel:#fff; --text:#17212b; --muted:#52606d; --accent:#245fba; --warn:#92400e; --bad:#b42318; --border:#7a8795; } }
+  /* Integer line/control heights keep canvas origins on whole CSS pixels after header wrapping.
+     Scientific canvas dimensions, sampling, rotation and pointer calculations remain in the unchanged script. */
+  body { margin:0; font:15px/22px system-ui, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); }
+  header { padding:12px 16px; background:var(--panel); border-bottom:1px solid var(--border); display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  header h1 { font-size:17px; line-height:24px; margin:0 16px 0 0; }
+  header > * { box-sizing:border-box; max-width:100%; }
+  header label { display:inline-flex; flex-wrap:wrap; align-items:center; gap:4px; min-height:32px; }
+  [hidden] { display:none !important; }
+  main { display:flex; flex-wrap:wrap; gap:12px; padding:12px 16px; }
+  #stage { flex:3 1 520px; min-width:min(280px,100%); background:#000; height:70vh; min-height:240px; overflow:auto; position:relative; }
+  #side { flex:1 1 300px; min-width:0; background:var(--panel); padding:12px; border-radius:6px; overflow-wrap:anywhere; }
+  canvas { image-rendering:pixelated; display:block; }
+  #wrap { position:relative; width:max-content; }
+  #mark { position:absolute; left:0; top:0; pointer-events:none; }
+  .badge { padding:4px 8px; line-height:22px; border-radius:4px; background:#2d4a6b; color:#fff; font-size:14px; overflow-wrap:anywhere; }
+  .badge.processed { background:#9a5b00; }
+  .muted { color:var(--muted); } .warn { color:var(--warn); } .bad { color:var(--bad); }
+  table { border-collapse:collapse; } td { padding:4px 8px; vertical-align:top; }
+  button, select, label.file { box-sizing:border-box; font:inherit; min-height:32px; max-width:100%; padding:4px 8px; border-radius:4px; border:1px solid var(--border); background:var(--bg); color:var(--text); cursor:pointer; }
+  button { white-space:normal; } select { min-width:0; text-overflow:ellipsis; }
+  button:disabled, select:disabled { cursor:default; opacity:.65; }
+  :focus-visible, label.file:focus-within { outline:2px solid var(--accent); outline-offset:2px; }
+  label.file { position:relative; }
+  #folder { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  #ctx { margin-top:8px; border:1px solid var(--border); }
+  @media (forced-colors: active) {
+    .badge, .badge.processed { background:Canvas; color:CanvasText; border:1px solid CanvasText; }
+    .muted, .warn, .bad { color:CanvasText; }
+    :focus-visible, label.file:focus-within { outline-color:Highlight; }
+    button:disabled, select:disabled { opacity:1; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>IRIS Fusion package viewer</h1>
+  <label class="file">Select the extracted run folder…
+    <input id="folder" type="file" webkitdirectory directory multiple aria-label="Select the extracted run folder">
+  </label>
+  <select id="product" disabled></select>
+  <button id="fit" disabled>Fit</button><button id="z1" disabled>100%</button><button id="z2" disabled>200%</button>
+  <label><input id="bounds" type="checkbox" disabled> boundaries</label>
+  <label id="viewlabel" hidden>View: <select id="viewsel"></select></label>
+  <button id="hold" hidden title="While held, the unchanged product replaces the processed view">Hold to compare</button>
+  <span id="badge" class="badge" hidden></span>
+</header>
+<main>
+  <div id="stage"><div id="wrap"><canvas id="view"></canvas><canvas id="mark"></canvas></div></div>
+  <div id="side">
+    <div id="status" class="muted">Works offline from the extracted package; nothing is uploaded. Select the run folder (the one
+      containing manifest.json) to begin. If this browser cannot select folders, open the package in the IRIS Fusion app instead.</div>
+    <div id="info"></div>
+    <div id="cmp" hidden><label>Original frame here: <select id="ctxframe"></select></label>
+      <div class="muted">Compare the original frames at the same output location, on both sides of a source switch.</div></div>
+    <canvas id="ctx" width="193" height="193"></canvas>
+    <p class="muted">Source pixels are unchanged decoded samples. Provenance is exact; geometry and physical meaning are separate
+      questions. Source switches and support-count changes are processing transitions, not chip edges. "Validated" alignment
+      means consistent at the scale of the validation grid (about 384 px); smaller local deformation is not ruled out.</p>
+  </div>
+</main>
+<script>
+"use strict";
+const INVALID = 65535;
+const files = new Map();          // relative path inside the run folder -> File
+let manifest = null, frames = null, reg = null, geom = null, offsets = new Map(), product = null;
+function sourceLabel(ordinal) {
+  return manifest.input.kind === "image_set" ? `image ${ordinal + 1}: ${manifest.input.files[ordinal].filename}` : `frame ${ordinal}`;
+}
+let views = [];                   // derivative view records (NUMERICAL_VIEW, r3 §14.5), from views/*.json
+let view = null, holding = false; // the displayed derivative view of the product, if any
+const cache = new Map();          // rel -> decoded {w, h, data}
+let zoom = 1;
+let rot = 0;                      // display rotation (degrees clockwise) from the orientation metadata; coordinates stay canonical
+
+// Canonical (x, y) in a W x H raster -> display (u, v), and back (r3 §7.1: the coded orientation is the canonical raster;
+// display rotation is applied only in viewers).
+function toDisplay(x, y, W, H) {
+  switch (rot) { case 90: return [H - 1 - y, x]; case 180: return [W - 1 - x, H - 1 - y]; case 270: return [y, W - 1 - x]; default: return [x, y]; }
+}
+function fromDisplay(u, v, W, H) {
+  switch (rot) { case 90: return [v, H - 1 - u]; case 180: return [W - 1 - u, H - 1 - v]; case 270: return [W - 1 - v, u]; default: return [u, v]; }
+}
+
+function esc(s) { const d = document.createElement("span"); d.textContent = String(s); return d.innerHTML; }
+function setStatus(msg, cls) { const s = document.getElementById("status"); s.className = cls || "muted"; s.textContent = msg; }
+
+function indexFiles(list) {
+  files.clear();
+  if (list.length && !list[0].webkitRelativePath) throw new Error("this browser did not report folder paths; open the package in the IRIS Fusion app");
+  for (const f of list) {
+    // strip the top-level folder name (the run folder the operator selected)
+    const parts = f.webkitRelativePath.replace(/\\/g, "/").split("/");
+    files.set(parts.slice(1).join("/"), f);
+  }
+}
+function need(rel) { const f = files.get(rel); if (!f) throw new Error("missing file in the selected folder: " + rel); return f; }
+async function json(rel) { return JSON.parse(await need(rel).text()); }
+
+// Strict NPY v1/v2 reader for little-endian uint16/uint8/float32 maps; never object arrays.
+async function npy(rel) {
+  const buf = await need(rel).arrayBuffer();
+  const u8 = new Uint8Array(buf);
+  if (u8[0] !== 0x93 || String.fromCharCode(...u8.slice(1, 6)) !== "NUMPY") throw new Error(rel + ": not an NPY file");
+  const major = u8[6];
+  const hlen = major === 1 ? (u8[8] | (u8[9] << 8)) : new DataView(buf).getUint32(8, true);
+  const off = major === 1 ? 10 + hlen : 12 + hlen;
+  const header = new TextDecoder("latin1").decode(u8.slice(major === 1 ? 10 : 12, off));
+  const descr = /'descr':\s*'([^']+)'/.exec(header)[1];
+  const fortran = /'fortran_order':\s*(True|False)/.exec(header)[1] === "True";
+  const shape = /'shape':\s*\(([^)]*)\)/.exec(header)[1].split(",").map(s => s.trim()).filter(Boolean).map(Number);
+  if (fortran) throw new Error(rel + ": Fortran order is not supported");
+  const types = {"<u2": Uint16Array, "<u1": Uint8Array, "|u1": Uint8Array, "<f4": Float32Array};
+  const T = types[descr]; if (!T) throw new Error(rel + ": unsupported dtype " + descr);
+  return {h: shape[0], w: shape[1], data: new T(buf.slice(off))};
+}
+
+// Exact 8-bit PNG samples: no colour-space conversion, no premultiplication (values must equal canonical samples).
+async function png(rel) {
+  if (cache.has(rel)) return cache.get(rel);
+  const bmp = await createImageBitmap(need(rel), {colorSpaceConversion: "none", premultiplyAlpha: "none"});
+  const c = new OffscreenCanvas(bmp.width, bmp.height);
+  const g = c.getContext("2d", {willReadFrequently: true, colorSpace: "srgb"});
+  g.drawImage(bmp, 0, 0);
+  const rgba = g.getImageData(0, 0, bmp.width, bmp.height).data;
+  const data = new Uint8Array(bmp.width * bmp.height);
+  for (let i = 0, j = 0; i < data.length; i++, j += 4) data[i] = rgba[j];
+  const out = {w: bmp.width, h: bmp.height, data};
+  cache.set(rel, out);
+  return out;
+}
+
+async function load(list) {
+  try {
+    indexFiles(list);
+    manifest = await json("manifest.json");
+    if (manifest.schema !== "iris.run.v1") throw new Error("not an IRIS Fusion run package");
+    frames = new Map((await json("provenance/frames.json")).frames.map(f => [f.source_slot, f]));
+    reg = await json("provenance/registration.json");
+    geom = reg.output_geometry;
+    offsets = new Map(reg.translations.map(t => [t.source_slot, t]));
+    const sel = document.getElementById("product");
+    sel.innerHTML = "";
+    for (const p of manifest.products) { const o = document.createElement("option"); o.value = p.name; o.textContent = p.label || p.name; sel.appendChild(o); }
+    for (const id of ["product", "fit", "z1", "z2", "bounds"]) document.getElementById(id).disabled = false;
+    const meta = Number((manifest.decoder || {}).orientation_meta_deg) || 0;
+    rot = ((Math.round(meta / 90) % 4) + 4) % 4 * 90;
+    const cf = document.getElementById("ctxframe");
+    cf.innerHTML = "";
+    for (const [s, f] of [...frames.entries()].sort((a, b) => a[0] - b[0])) {
+      const o = document.createElement("option"); o.value = s;
+      o.textContent = `slot ${s}: ${sourceLabel(f.decoded_ordinal)}` + (f.time_ms != null ? ` @ ${(f.time_ms / 1000).toFixed(3)} s` : "");
+      cf.appendChild(o);
+    }
+    views = [];
+    for (const rel of [...files.keys()].filter(r => /^views\/[^/]+\.json$/.test(r)).sort()) {
+      try { const r = await json(rel); if (r.class === "NUMERICAL_VIEW" && r.output && files.has(r.output.path)) views.push(r); }
+      catch (e) { /* an unreadable record is reported by the verifier, not here */ }
+    }
+    const st = manifest.status || {};
+    const dec = files.has("decisions.json") ? await json("decisions.json") : {};
+    const cov = dec.coverage || {};
+    const align = st.alignment_status === "partially_validated" && cov.validated !== undefined
+      ? `partially_validated (validated support ${Math.round(cov.validated * 100)}%)` : st.alignment_status;
+    setStatus((st.job_status === "needs_review" ? "NEEDS REVIEW — " : "") +
+      `job ${st.job_status} · source verification ${st.source_verification} · alignment ${align} · selection ${st.selection_status}` +
+      (rot ? ` · displayed rotated ${rot}° as the recording's orientation metadata asks; coordinates are the coded raster's` : ""),
+      st.job_status === "needs_review" || st.alignment_status !== "supported" ? "warn" : "muted");
+    await show(sel.value);
+    window.irisLoaded = "ok";
+  } catch (e) { setStatus("Cannot open package: " + e.message, "bad"); window.irisLoaded = "error: " + e.message; }
+}
+
+async function show(name) {
+  product = manifest.products.find(p => p.name === name);
+  product.img = await png(product.image);
+  product.slots = await npy(product.slot_map);
+  const b = product.source_boundaries || product.support_boundaries;
+  product.bounds = b ? await png(b) : null;
+  // best-region only: another source shows localized fine detail the chosen source lacks (T23)
+  product.alt = (name === "best_region" && files.has("maps/localized_alternative.png")) ? await png("maps/localized_alternative.png") : null;
+  // local support (r3 §15.2) for every product: own count map, else the location's count from the main consensus
+  const cons = manifest.products.find(p => p.name === "consensus");
+  const supp = product.sample_count || (cons && cons.sample_count);
+  product.support = (supp && files.has(supp)) ? await npy(supp) : null;
+  // best-region only: why this source — quality margin over the runner-up (NaN = a single eligible source)
+  product.margin = (name === "best_region" && files.has("maps/selection_margin.npy")) ? await npy("maps/selection_margin.npy") : null;
+  const vsel = document.getElementById("viewsel");
+  vsel.innerHTML = "";
+  const own = views.filter(r => (r.parent || {}).product === name);
+  const o0 = document.createElement("option"); o0.value = ""; o0.textContent = "Unchanged product"; vsel.appendChild(o0);
+  for (const r of own) {
+    const o = document.createElement("option"); o.value = r.view_id;
+    o.textContent = viewTitle(r);
+    vsel.appendChild(o);
+  }
+  document.getElementById("viewlabel").hidden = own.length === 0;
+  await showView("");
+}
+
+function setBadge() {
+  const badge = document.getElementById("badge");
+  badge.hidden = false;
+  if (view && !holding) { badge.textContent = shownLabel(view.label) || "Processed view"; badge.className = "badge processed"; return; }
+  badge.className = "badge";
+  badge.textContent = (view ? "Unchanged product, shown while held — " : "") + (product.output_class === "SOURCE_REFERENCE" ? "Recorded source view"
+    : (product.appearance_group !== undefined
+       ? `Appearance-group consensus, group ${product.appearance_group} — supplementary, not the main consensus`
+       : "Source-derived inspection composite"));
+}
+
+// A derivative view (r3 §14, §14.5) is displayed instead of the product; values in the inspector stay the product's
+// unchanged samples. Processed views also carry how many frames each value averages and where seams were feathered.
+async function showView(id) {
+  view = id ? views.find(r => r.view_id === id) || null : null;
+  holding = false;
+  if (view) {
+    view.img = await png(view.output.path);
+    const outs = view.outputs || {};
+    view.frames = outs.frames_averaged && files.has(outs.frames_averaged.path) ? await png(outs.frames_averaged.path) : null;
+    view.blend = outs.blend && files.has(outs.blend.path) ? await png(outs.blend.path) : null;
+  }
+  document.getElementById("viewsel").value = id;
+  document.getElementById("hold").hidden = !view;
+  setBadge();
+  render();
+}
+
+function render() {
+  const {w, h} = product.img;
+  const data = (view && !holding) ? view.img.data : product.img.data;
+  const [dw, dh] = (rot % 180) ? [h, w] : [w, h];
+  const v = document.getElementById("view");
+  v.width = dw; v.height = dh;
+  v.style.width = (dw * zoom) + "px"; v.style.height = (dh * zoom) + "px";
+  const g = v.getContext("2d");
+  const im = g.createImageData(dw, dh);
+  const showB = document.getElementById("bounds").checked && product.bounds;
+  const paint = (i, x, y, j) => {
+    let r = data[i], gg = data[i], bb = data[i];
+    if (product.slots.data[i] === INVALID) { const s = ((x + y) >> 2) & 1; r = s ? 200 : 40; gg = s ? 60 : 40; bb = s ? 60 : 40; }
+    else if (showB && product.bounds.data[i] === 255) { r = 255; gg = 200; bb = 0; }
+    im.data[j] = r; im.data[j + 1] = gg; im.data[j + 2] = bb; im.data[j + 3] = 255;
+  };
+  if (!rot) for (let i = 0; i < data.length; i++) paint(i, i % w, (i / w) | 0, i * 4);
+  else for (let dv = 0, j = 0; dv < dh; dv++) for (let du = 0; du < dw; du++, j += 4) {
+    const [x, y] = fromDisplay(du, dv, w, h);
+    paint(y * w + x, x, y, j);
+  }
+  g.putImageData(im, 0, 0);
+  const m = document.getElementById("mark");
+  m.width = dw; m.height = dh; m.style.width = v.style.width; m.style.height = v.style.height;
+  if (window.lastLookup) mark(window.lastLookup.x, window.lastLookup.y);
+}
+
+// Crosshair around the inspected pixel; the pixel itself stays visible (gap of one pixel on every side).
+function mark(cx, cy) {
+  const [x, y] = toDisplay(cx, cy, geom.width, geom.height);
+  const m = document.getElementById("mark"), g = m.getContext("2d");
+  g.clearRect(0, 0, m.width, m.height);
+  g.fillStyle = "#ff3c3c";
+  g.fillRect(x - 7, y, 5, 1); g.fillRect(x + 3, y, 5, 1); g.fillRect(x, y - 7, 1, 5); g.fillRect(x, y + 3, 1, 5);
+}
+
+async function inspect(x, y) {
+  const info = document.getElementById("info");
+  if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x >= geom.width || y >= geom.height) return;
+  const i = y * geom.width + x;
+  const slot = product.slots.data[i];
+  mark(x, y);
+  if (slot === INVALID) {
+    info.innerHTML = `<p><b>(${x}, ${y})</b></p><p class="bad">No valid sample here (unsupported; not measured black).</p>`;
+    window.lastLookup = {x, y, slot: null};
+    return;
+  }
+  const t = offsets.get(slot), f = frames.get(slot);
+  const sx = geom.origin_x + x + t.applied_dx, sy = geom.origin_y + y + t.applied_dy;  // reference -> source
+  const src = await png(f.png);
+  const sv = (sx >= 0 && sy >= 0 && sx < src.w && sy < src.h) ? src.data[sy * src.w + sx] : null;
+  const ov = product.img.data[i];
+  const warn = [];
+  if (t.integer_ambiguous) warn.push("integer shift ambiguous across estimators (±1 px)");
+  const d = t.estimator_disagreement_px;
+  if (d != null && d > 1.0 && d <= 1.5) warn.push(`estimator disagreement ${d.toFixed(2)} px is in the 1.0–1.5 px warning band`);
+  if (d != null && d > 1.5) warn.push(`estimator disagreement ${d.toFixed(2)} px: this frame is used only where the appearance graph confirms it`);
+  if (t.fixed_pattern_suspected) warn.push("sensor-fixed pattern lock suspected for this frame: its estimate may be pulled toward even offsets");
+  if (t.status === "inferred") warn.push("globally registered but not locally validated under its illumination");
+  if (product.bounds && product.bounds.data[i] === 255) warn.push("on a processing boundary — compare the original frames");
+  if (product.alt && product.alt.data[i] === 255) warn.push("another source shows localized fine detail here that this source lacks — compare the sources");
+  const mg = product.margin ? product.margin.data[i] : null;
+  if (mg !== null && !Number.isNaN(mg) && mg < 0.05) warn.push("near-tie: another source scored almost as high here — compare the sources");
+  const marginText = product.margin ? (Number.isNaN(mg) ? "single eligible source" : mg.toFixed(3)) : null;
+  if (sv !== ov) warn.push("PROVENANCE MISMATCH — run the verifier");
+  const shownNote = view ? `<p class="warn">Displayed: ${esc(viewTitle(view))}, value ${view.img.data[i]}` +
+    (view.frames ? (view.frames.data[i] > 1 ? ` — the mean of ${view.frames.data[i]} aligned frames of one appearance group` : " — one frame, not averaged") : "") +
+    (view.blend && view.blend.data[i] ? "; feathered with the neighbouring region at this seam" : "") +
+    ". Computed, not a source sample: the values below are the product's unchanged samples.</p>" : "";
+  info.innerHTML = shownNote + `<table>
+    <tr><td><b>Output (x, y)</b></td><td>(${x}, ${y})</td></tr>
+    <tr><td><b>Output value</b></td><td id="ov">${ov}</td></tr>
+    <tr><td><b>Source</b></td><td>slot ${slot} = ${esc(sourceLabel(f.decoded_ordinal))}${f.time_ms != null ? " @ " + (f.time_ms / 1000).toFixed(3) + " s" : ""}</td></tr>
+    <tr><td><b>Source coordinate</b></td><td id="sc">(${sx}, ${sy})</td></tr>
+    <tr><td><b>Source value</b></td><td id="sv">${sv}</td></tr>
+    <tr><td><b>Applied shift</b></td><td>(${t.applied_dx}, ${t.applied_dy})</td></tr>
+    <tr><td><b>Geometry status</b></td><td>${esc(t.status)}</td></tr>` +
+    (marginText !== null ? `<tr><td><b>Margin over next-best source</b></td><td>${esc(marginText)}</td></tr>` : "") +
+    (product.support ? `<tr><td><b>Local support${product.appearance_group !== undefined ? " (in this group)" : ""}</b></td><td id="ls">${product.support.data[i]}</td></tr>` : "") +
+    `</table>` +
+    (warn.length ? `<p class="warn">${warn.map(w => "⚠ " + esc(w)).join("<br>")}</p>` : "");
+  window.lastLookup = {x, y, slot, ordinal: f.decoded_ordinal, sx, sy, output_value: ov, source_value: sv,
+                       support: product.support ? product.support.data[i] : null};
+  document.getElementById("cmp").hidden = false;
+  document.getElementById("ctxframe").value = String(slot);
+  await drawCtx(slot, x, y);
+}
+
+// Unchanged samples of one original frame around the same output location (r3 §12.5: a seam is not continuity, so the
+// operator compares the original frames on both sides). Rotated for display like the main view.
+async function drawCtx(slot, x, y) {
+  const t = offsets.get(slot), f = frames.get(slot), src = await png(f.png);
+  const sx = geom.origin_x + x + t.applied_dx, sy = geom.origin_y + y + t.applied_dy;
+  const c = document.getElementById("ctx"), g = c.getContext("2d"), r = 96, n = 2 * r + 1, im = g.createImageData(n, n);
+  for (let dv = 0; dv < n; dv++) for (let du = 0; du < n; du++) {
+    const [cx, cy] = fromDisplay(du, dv, n, n), xx = cx - r, yy = cy - r;
+    const px = sx + xx, py = sy + yy, k = (dv * n + du) * 4;
+    const v = (px >= 0 && py >= 0 && px < src.w && py < src.h) ? src.data[py * src.w + px] : 0;
+    const cross = (yy === 0 && Math.abs(xx) > 1 && Math.abs(xx) < 7) || (xx === 0 && Math.abs(yy) > 1 && Math.abs(yy) < 7);
+    im.data[k] = cross ? 255 : v; im.data[k + 1] = cross ? 60 : v; im.data[k + 2] = cross ? 60 : v; im.data[k + 3] = 255;
+  }
+  g.putImageData(im, 0, 0);
+  const center = (sx >= 0 && sy >= 0 && sx < src.w && sy < src.h) ? src.data[sy * src.w + sx] : null;
+  window.lastCompare = {slot, ordinal: f.decoded_ordinal, sx, sy, center};
+  return window.lastCompare;
+}
+
+document.getElementById("folder").addEventListener("change", e => load(e.target.files));
+document.getElementById("viewsel").addEventListener("change", e => showView(e.target.value));
+const holdBtn = document.getElementById("hold");
+const hold = down => { if (!view || holding === down) return; holding = down; setBadge(); render(); };
+holdBtn.addEventListener("pointerdown", () => hold(true));
+for (const ev of ["pointerup", "pointerleave", "pointercancel"]) holdBtn.addEventListener(ev, () => hold(false));
+document.getElementById("product").addEventListener("change", e => show(e.target.value));
+document.getElementById("bounds").addEventListener("change", render);
+document.getElementById("fit").addEventListener("click", () => {
+  const s = document.getElementById("stage"), [dw, dh] = (rot % 180) ? [geom.height, geom.width] : [geom.width, geom.height];
+  zoom = Math.min(1, s.clientWidth / dw, s.clientHeight / dh); render();
+});
+document.getElementById("ctxframe").addEventListener("change", e => {
+  if (window.lastLookup && window.lastLookup.slot !== null) drawCtx(Number(e.target.value), window.lastLookup.x, window.lastLookup.y);
+});
+document.getElementById("z1").addEventListener("click", () => { zoom = 1; render(); });
+document.getElementById("z2").addEventListener("click", () => { zoom = 2; render(); });
+document.getElementById("view").addEventListener("click", e => {
+  const r = e.target.getBoundingClientRect();
+  // Browsers paint the canvas at its origin rounded to a whole pixel; map the pointer against that painted origin.
+  const u = Math.floor((e.clientX - Math.round(r.left)) / zoom), v = Math.floor((e.clientY - Math.round(r.top)) / zoom);
+  const [dw, dh] = (rot % 180) ? [geom.height, geom.width] : [geom.width, geom.height];
+  if (u < 0 || v < 0 || u >= dw || v >= dh) return;
+  inspect(...fromDisplay(u, v, geom.width, geom.height));
+});
+// Arrow keys move the inspected pixel by one, for exact single-pixel inspection.
+window.addEventListener("keydown", e => {
+  const d = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[e.key];
+  if (!d || !window.lastLookup || !product) return;
+  e.preventDefault();
+  const [u, v] = toDisplay(window.lastLookup.x, window.lastLookup.y, geom.width, geom.height);  // arrows move on screen
+  const [dw, dh] = (rot % 180) ? [geom.height, geom.width] : [geom.width, geom.height];
+  if (u + d[0] < 0 || v + d[1] < 0 || u + d[0] >= dw || v + d[1] >= dh) return;
+  inspect(...fromDisplay(u + d[0], v + d[1], geom.width, geom.height));
+});
+window.irisInspect = inspect;   // used by the automated offline test (T34)
+window.irisShow = show;
+window.irisCompare = async s => { document.getElementById("ctxframe").value = String(s);
+  return await drawCtx(s, window.lastLookup.x, window.lastLookup.y); };
+window.irisDisplayRotation = () => rot;
+// A label written before [r3-D5] is shown without its old tail (iris_core.processing.shown_label).
+function viewTitle(record) {
+  if (record.preset === "strong") return "Noise & Seam Cleanup";
+  const recipe = (record.parameters || {}).scan_base_recipe;
+  return ({"D-strong": "Contrast & Sharpen", "R-strong": "Contrast & Deblur"})[recipe] || shownLabel(record.label) || record.view_id;
+}
+function shownLabel(label) { return (label || "").replace(/(; | — )not unchanged source pixels$/, "").replace("Processed fusion (strong)", "Processed fusion (medium)"); }
+window.irisViews = () => views.map(r => ({view_id: r.view_id, kind: r.kind, preset: r.preset, product: (r.parent || {}).product, label: r.label}));
+window.irisShowView = showView;
+window.irisHold = hold;
+window.irisDisplayed = (x, y) => { const d = (view && !holding) ? view.img.data : product.img.data; return d[y * geom.width + x]; };
+window.irisBadge = () => document.getElementById("badge").textContent;
+</script>
+</body>
+</html>

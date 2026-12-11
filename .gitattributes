@@ -1,0 +1,45 @@
+# Keep source and resource bytes stable across checkouts.
+* text=auto eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.lock text eol=lf
+*.txt text eol=lf
+*.html text eol=lf
+*.spec text eol=lf
+*.cfg text eol=lf
+*.ini text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+.python-version text eol=lf
+.githooks/* text eol=lf
+# Windows tooling keeps CRLF.
+*.ps1 text eol=crlf
+*.iss text eol=crlf
+# Binary types (the hygiene guard also keeps most of these out of the repository).
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.bmp binary
+*.ico binary
+*.tif binary
+*.tiff binary
+*.webp binary
+*.npy binary
+*.npz binary
+*.zip binary
+*.7z binary
+*.exe binary
+*.dll binary
+*.pyd binary
+*.msi binary
+*.mp4 binary
+*.mov binary
+*.mkv binary
+*.avi binary
+*.pfx binary
+*.p12 binary

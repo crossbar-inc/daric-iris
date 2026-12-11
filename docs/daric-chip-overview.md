@@ -1,0 +1,7 @@
+# The chip behind the reference
+
+Daric is the code name for CrossBar Chip 1, a Secure Processing Unit fabricated on a 22 nm process. The design integrates an Arm Cortex-M7, a VexRiscv RISC-V processor, a cryptographic engine and resistive nonvolatile memory. Baochip-1x shares the physical die and mask set. Fuse settings help determine which processor is enabled. A visible block boundary by itself cannot establish the active configuration. [CrossBar architecture overview](https://crossbar-inc.com/blogs/all/overview-of-crossbar-hardware-reram-and-chip) · [CrossBar on Daric and Baochip-1x](https://crossbar-inc.com/blogs/all/the-chip-inside-bunnie-s-dabao-board-that-s-daric)
+
+For optical inspection, the practical question is whether a feature observable at the capture's resolution is consistent with the corresponding layout footprint. The reference identifies the top cell as `DARIC` and supplies raster coverage for two layer/datatype pairs. It contains no functional block labels, fuse state or mapping to individual production revisions. Establish the specimen identity independently and record it with the inspection. [Daric reference package](../gds/README.md)
+
+For the physical setup and examples of what can be seen through a suitable package, start with the method's original description. [Andrew Huang, *Infra-Red, In Situ (IRIS) Inspection of Silicon*](https://www.bunniestudios.com/blog/2023/infra-red-in-situ-iris-inspection-of-silicon/)

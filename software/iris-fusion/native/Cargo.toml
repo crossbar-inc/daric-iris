@@ -1,0 +1,25 @@
+[package]
+name = "iris_native"
+version = "0.1.0"
+edition = "2021"
+description = "Native kernels of IRIS Fusion (IRIS-039): the patch-validation scan of r3 §8.3"
+license = "LicenseRef-IRIS-internal"
+publish = false
+
+[lib]
+name = "iris_native"
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+pyo3 = { version = "=0.29.3", features = ["extension-module", "abi3-py312"] }
+numpy = { version = "=0.29.0", features = ["half"] }
+half = "=2.7.1"
+rustfft = "=6.4.1"
+realfft = "=3.5.0"
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = "thin"
+# No -ffast-math equivalent: Rust never reorders floating-point operations, so results are repeatable.

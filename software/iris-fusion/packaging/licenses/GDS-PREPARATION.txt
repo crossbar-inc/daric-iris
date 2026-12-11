@@ -1,0 +1,28 @@
+IRIS Fusion raw-GDS preparation — redistribution materials
+
+KLayout 0.30.9 Python wheel declares GPL-3.0-or-later. Its unmodified license
+is included in klayout-0.30.9/. The author's published Python application
+exception is at https://www.klayout.de/license.html (checked 2026-10-18).
+It explicitly covers importing the PyPI module from Python applications with
+their own license. It does not cover reuse of KLayout C++ code. IRIS uses
+the Python API; it neither copies nor modifies KLayout C++ sources.
+Process isolation is for resource control, not a claimed license exemption.
+
+GDSTK 1.0.1 declares the Boost Software License 1.0; its license is included
+in gdstk-1.0.1/. It supplies the independent geometry check, not a decoder.
+
+The gds-sources/ directory contains the exact, unmodified PyPI source archives
+corresponding to both pinned wheels, with C++ sources and build scripts.
+provenance.json records the source and Windows CPython 3.12 wheel URLs,
+SHA-256 hashes and versions from uv.lock. Both packages can be rebuilt from
+their setup.py/pyproject.toml using CPython 3.12 and MSVC build tools, following
+the upstream instructions in each archive. These tools are needed only for
+rebuilding third-party libraries, not for using the installed IRIS app.
+
+Upstream projects:
+  https://github.com/KLayout/klayout
+  https://github.com/heitzmann/gdstk
+
+This internal build does not change the IRIS project's license. External
+distribution remains subject to r3 E-01/E-05 review. Windows security controls
+remain enabled; no GPL-enabled FFmpeg or PyAV decoder is included.

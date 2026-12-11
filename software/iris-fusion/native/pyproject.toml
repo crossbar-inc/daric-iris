@@ -1,0 +1,18 @@
+[build-system]
+requires = ["maturin==1.15.0"]
+build-backend = "maturin"
+
+[project]
+name = "iris-native"
+version = "0.1.0"
+description = "Native kernels of IRIS Fusion (IRIS-039): the patch-validation scan of r3 §8.3"
+requires-python = "==3.12.*"
+dependencies = ["numpy==2.5.3"]
+
+[tool.maturin]
+module-name = "iris_native"
+features = ["pyo3/extension-module"]
+
+[tool.uv]
+# Rebuild when the Rust sources change, not only pyproject.toml (uv's default).
+cache-keys = [{ file = "pyproject.toml" }, { file = "Cargo.toml" }, { file = "Cargo.lock" }, { file = "src/**/*.rs" }]

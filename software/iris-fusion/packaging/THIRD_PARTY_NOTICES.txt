@@ -1,0 +1,41 @@
+IRIS Fusion — third-party components bundled in this installation
+=================================================================
+
+The exact files, sizes and SHA-256 hashes of every bundled file are listed in release_check_report.json
+produced with each build.
+
+Component                     Licence (as declared by the component)            Licence text in this folder
+----------------------------  ------------------------------------------------  ------------------------------------
+CPython 3.12 runtime          PSF License                                      Python-LICENSE.txt
+NumPy 2.5.3 (+ OpenBLAS etc.) BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0     numpy-2.5.3/...
+OpenCV 5.0 (opencv-python-    Apache-2.0; bundled third-party components per   opencv-python-headless-5.0.0.93/...
+  headless 5.0.0.93)            LICENSE-3RD-PARTY.txt
+FFmpeg (inside OpenCV:        LGPL version 2.1 or later (no GPL components;    LGPL-2.1.txt; OpenCV LICENSE-3RD-PARTY
+  opencv_videoio_ffmpeg*.dll)   verified by the release check)
+Qt 6.11 / PySide6 6.11.2,     LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only;   LGPL-3.0.txt, GPL-3.0.txt
+  Shiboken6                     used here under LGPL-3.0                         (the wheels ship only the commercial
+                                                                                  licence reference file, also copied)
+Microsoft Visual C++ runtime  Microsoft redistributable runtime files shipped   (redistributable licence terms)
+  (VCRUNTIME140*.dll,           inside the CPython/PySide6/NumPy distributions
+  MSVCP140*.dll)
+OpenSSL 3 (libssl, libcrypto) Apache-2.0                                       (CPython distribution)
+libffi                        MIT                                              (CPython distribution)
+iris-native 0.1.0 (IRIS's     Rust crates linked in, each under the licence it  iris-native-crates.txt
+  native kernels, IRIS-039)     declares: MIT OR Apache-2.0 (pyo3, ndarray,
+                                rustfft, half and others), BSD-2-Clause (numpy
+                                crate), MIT (realfft)
+
+LGPL components (Qt/PySide6, FFmpeg) are shipped as separate, replaceable dynamic libraries in the _internal folder.
+Corresponding source code:
+  * Qt 6.11:   https://download.qt.io/official_releases/qt/
+  * PySide6/Shiboken6 6.11.2: https://download.qt.io/official_releases/QtForPython/
+  * FFmpeg as built for opencv-python: https://github.com/opencv/opencv_3rdparty (ffmpeg branches) and
+    https://ffmpeg.org/download.html
+  * OpenCV 5.0: https://github.com/opencv/opencv
+
+PyAV is not part of this installation (it is a development-time test dependency only).
+
+Raw GDS preparation (IRIS-065): KLayout 0.30.9 (GPL-3.0-or-later with the author's
+Python-application exception) and GDSTK 1.0.1 (Boost Software License 1.0) are
+included in the dedicated iris-gds.exe worker. See GDS-PREPARATION.txt, their
+copied license texts, and gds-sources/ for exact source archives and provenance.
