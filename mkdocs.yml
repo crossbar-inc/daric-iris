@@ -1,0 +1,118 @@
+site_name: IRIS docs
+site_description: Build your own IRIS chip inspection rig, analyze captures with IRIS Fusion, and browse the DevCon8 images
+site_url: https://docs.crossbar-inc.com/daric-iris/
+repo_url: https://github.com/crossbar-inc/daric-iris
+repo_name: crossbar-inc/daric-iris
+edit_uri: edit/main/docs/
+copyright: © CrossBar, Inc.
+
+theme:
+  name: material
+  custom_dir: overrides
+  font:
+    text: DM Sans
+    code: JetBrains Mono
+  palette:
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - content.action.edit
+    - content.code.copy
+    - search.highlight
+
+hooks:
+  - tools/mkdocs_hooks.py
+
+plugins:
+  - search
+  - llmstxt:
+      markdown_description: >
+        Build notes, code and data for the IRIS (Infra-Red, In-Situ) chip inspection work CrossBar
+        showed at DevCon8: the rig that captures 1050 nm images of unopened chips, the IRIS Fusion
+        analysis software, and the Daric layout reference. Code and design files are in
+        https://github.com/crossbar-inc/daric-iris; about 220 runs of images (CC0) are in the
+        Hugging Face dataset MarkDavisCBCB/DevCon8_IRIS_images.
+      full_output: llms-full.txt
+      sections:
+        Overview:
+          - index.md
+        Background:
+          - rig/optics.md
+          - rig/lighting.md
+          - why-images.md
+          - daric-chip-overview.md
+        Build the rig:
+          - rig/printed-parts.md
+          - rig/hardware.md
+          - rig/electronics.md
+          - rig/setup.md
+        Capture and analyze:
+          - rig/capture.md
+          - iris-methodology.md
+          - limitations.md
+        Data:
+          - dataset.md
+        More:
+          - lessons.md
+          - references.md
+          - slides-outline.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+extra_css:
+  - stylesheets/extra.css
+
+nav:
+  - Overview: index.md
+  - Background:
+      - Optics: rig/optics.md
+      - Lighting geometry: rig/lighting.md
+      - Why the images look this way: why-images.md
+      - The Daric chip: daric-chip-overview.md
+  - Build the rig:
+      - 3D-printed parts: rig/printed-parts.md
+      - Hardware and fasteners: rig/hardware.md
+      - Electronics and power: rig/electronics.md
+      - Setup and alignment: rig/setup.md
+  - Capture and analyze:
+      - Capture software: rig/capture.md
+      - "IRIS Fusion: method": iris-methodology.md
+      - "IRIS Fusion: guided inspection": https://github.com/crossbar-inc/daric-iris/blob/main/tutorials/README.md
+      - "IRIS Fusion: install and build": https://github.com/crossbar-inc/daric-iris/blob/main/software/iris-fusion/README.md
+      - Daric layout reference: https://github.com/crossbar-inc/daric-iris/blob/main/gds/README.md
+      - Limitations and troubleshooting: limitations.md
+  - Dataset: dataset.md
+  - More:
+      - Lessons and next steps: lessons.md
+      - References: references.md
+      - DevCon8 slides outline: slides-outline.md

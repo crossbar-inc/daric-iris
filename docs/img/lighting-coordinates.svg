@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" font-family="Inter, Helvetica, Arial, sans-serif" font-size="20" role="img" aria-label="Spherical coordinates: chip at the origin in the x-y plane, camera on the z axis, LED position set by theta from the z axis and phi around the x-y plane">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="520" height="420" fill="#ffffff"/>
+  <!-- x-y plane (chip plane) -->
+  <path d="M90 300 L 330 300 L 450 370 L 210 370 Z" fill="#eef4f8" stroke="#c3d3de"/>
+  <!-- axes, origin at (260,320) -->
+  <line x1="260" y1="320" x2="260" y2="40" stroke="#333" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="270" y="50" fill="#333">z (camera)</text>
+  <line x1="260" y1="320" x2="160" y2="395" stroke="#333" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="140" y="410" fill="#333">x</text>
+  <line x1="260" y1="320" x2="470" y2="320" stroke="#333" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="478" y="326" fill="#333">y</text>
+  <!-- chip -->
+  <path d="M260 308 L 282 320 L 260 332 L 238 320 Z" fill="#185a7d"/>
+  <!-- LED position P and its projection -->
+  <line x1="260" y1="320" x2="385" y2="135" stroke="#d9572b" stroke-width="2.5"/>
+  <line x1="385" y1="135" x2="385" y2="355" stroke="#d9572b" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <line x1="260" y1="320" x2="385" y2="355" stroke="#d9572b" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <rect x="375" y="125" width="20" height="20" rx="3" fill="#111"/>
+  <circle cx="385" cy="135" r="6" fill="#7ac943"/>
+  <text x="402" y="128" fill="#d9572b">LED</text>
+  <!-- theta arc from z axis to the LED ray -->
+  <path d="M260 230 A 90 90 0 0 1 310.3 245.4" fill="none" stroke="#d9572b" stroke-width="1.8"/>
+  <text x="276" y="222" fill="#d9572b">θ</text>
+  <!-- phi arc in the plane from x axis toward the projection -->
+  <path d="M222 348.5 Q 260 372 311.8 334.5" fill="none" stroke="#185a7d" stroke-width="1.8"/>
+  <text x="262" y="395" fill="#185a7d">φ</text>
+</svg>

@@ -1,0 +1,25 @@
+{#- Mirrors the main navigation on crossbar-inc.com. TODO: check each URL below against the live site menu (Ostros, Devcon 8, Dabao Hackathon and Blog are guesses). Update here whenever the main menu changes. -#}
+<div class="cb-bar">
+  <div class="cb-bar__inner">
+    <a class="cb-bar__logo" href="https://crossbar-inc.com" aria-label="Crossbar home">
+      {#- TODO: replace with the Crossbar logo: put it at docs/img/crossbar-logo.svg and use <img src="{{ 'img/crossbar-logo.svg' | url }}" alt="Crossbar"> -#}
+      <span>CROSSBAR</span>
+    </a>
+    <nav class="cb-bar__nav" aria-label="Crossbar">
+      <a href="https://crossbar-inc.com">Home</a>
+      <a href="https://crossbar-inc.com/pages/ostros">Ostros</a>
+      <a href="https://crossbar-inc.com/pages/devcon-8">Devcon 8</a>
+      <a href="https://crossbar-inc.com/pages/dabao-hackathon">Dabao Hackathon</a>
+      <a href="{{ config.site_url }}" aria-current="page">Developers</a>
+      <a href="https://crossbar-inc.com/blogs/news">Blog</a>
+    </nav>
+    <div class="cb-bar__icons">
+      <a href="https://crossbar-inc.com/account" aria-label="Account">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+      </a>
+      <a href="https://crossbar-inc.com/cart" aria-label="Cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18l-2 11H5z"/><path d="M8 9l4-6 4 6"/></svg>
+      </a>
+    </div>
+  </div>
+</div>

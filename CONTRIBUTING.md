@@ -6,4 +6,6 @@ Develop in `software/iris-fusion` using its lockfiles. Run the public tests and 
 
 From the repository root, enable the optional pre-commit guard with `git config core.hooksPath .githooks`. Run `python software/iris-fusion/tools/check_repo_hygiene.py --staged` after staging your change. It checks the exact indexed blobs. The reviewed Daric ZIP is allow-listed by path and SHA-256. Document the provenance, rights and checksum of any proposed replacement before updating that rule.
 
+For the rig, keep `hardware/bom/*.csv` as the master parts lists and update the tables in `docs/rig/` to match. Preview docs changes with `mkdocs serve` and check `mkdocs build --strict` passes. A docs image must be resized (1600 px max) and added to the image allow-list in the hygiene check.
+
 Discuss redistribution rights with the repository owner before contributing third-party source, imagery, layouts or branding.
