@@ -1,0 +1,10 @@
+joint,qty,fastener,nuts,notes
+Servo mount,4,M3 x 12 countersunk,4 x M3 nylon lock,M3 x 10 also works; drill BigGear
+Bonker (each),2,M2 x 10 countersunk,2 x M2,"drill BigGear, not Bonker"
+Wire guide (each),2,M2 x 10 countersunk,2 x M2,drill BigGear and wire guide
+Limit switch (each),2,M2.5 x 12 countersunk,2 x M2.5,1.5 mm hex key
+Arm,2,M2 x 8 button head,2 x M2,1 mm hex key; drill servo arm holes 1 and 3
+Gear holder,4,M2.3 x 8 screw,,#1 Phillips
+Servo-to-servo mount,,supplied with servo,,short side faces servo
+Servo mount to base,4,M2.3 x 8 screw,,#1 Phillips
+Everything else,,"#2 socket-head servo screw 5/16, 7/16, 9/16 in",,Du-Bro
