@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+
+{#- Crossbar site navigation above the docs header, so the docs read as part of crossbar-inc.com -#}
+{% block header %}
+  {% include "partials/crossbar-bar.html" %}
+  {{ super() }}
+{% endblock %}

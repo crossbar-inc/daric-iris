@@ -1,0 +1,25 @@
+part,spec,example_link,notes
+Middle gear axle,2 mm carbon-fibre rod,,cut to length; washers set gear height
+Lazy Susan bearing,,https://www.amazon.com/dp/B0BTBSXFS3,foot size varies between deliveries
+CR servo,MG90D 360° continuous rotation,https://www.amazon.com/dp/B0DFMHLNYN,sets φ
+L1/L2 servos,Hitec D89MW,,sets θ; qty 2
+Bench power supply,Wanptek 0-30 V 0-5 A,https://www.amazon.com/dp/B0CN98WN1Y,"qty 2 (LEDs, servos)"
+Controller,Arduino Nano,,
+Limit switches,HiLetgo KW12-3 micro switch SPDT,https://www.amazon.com/dp/B07X142VGC,
+Cable sleeving,Alex Tech 1/2 in and 1 in,https://www.amazon.com/dp/B07FW388KV,
+Banana plugs,4 mm,https://www.amazon.com/dp/B0F94DTXM3,
+Banana plugs,4 mm,https://www.amazon.com/dp/B0FMNC84V5,
+LED relays,Aediko 5 V optocoupled relay,https://www.amazon.com/dp/B095YD3732,qty 2
+Headers,2.54 mm assorted,https://www.amazon.com/dp/B07CWSXY7P,right-angle double-row for servo connectors
+Servo extension cables,3-lead,,7 at the control box
+LEDs,1050 nm PLCC2 (3528),,driven at ~120 mA
+Resistors,22 Ω + 10 Ω in series,,~122 mA at 5 V
+Start switch,Momentary push button,,in control box lid
+Battery holder (flashlight),2 × D cell,https://www.amazon.com/dp/B0D76M9WFG,optional
+3 W LEDs (flashlight),1050 nm 3 W on 20 mm star,https://everymarket.com/products/ledguhon-5pcs-1050nm-ir-3w-high-power-led-chip-infrared-emitting-illuminator-with-aluminum-plate-20mm-star-pcb-base-heat-sink-for-cctv-camera-monitor-ir-1050-1055nmdc-14-18v1500ma42mil-chip,optional
+Pillar stand,AmScope TS110L (32 mm),,optics
+Focus block,AmScope FR-A6-V331,,optics
+Adapter,AmScope AD-SZ76 (76 mm to 50 mm),,optics
+Lens,Omax M5745TD-C075-3PL,,optics
+Camera,Touptek E3ISPM08300KPE,,optics; remove IR-cut filter
+Longpass filter,MidOpt LP850-25.4,,optics

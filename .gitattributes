@@ -43,3 +43,4 @@
 *.avi binary
 *.pfx binary
 *.p12 binary
+*.bat text eol=crlf

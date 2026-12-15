@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" font-family="Inter, Helvetica, Arial, sans-serif" font-size="20" role="img" aria-label="Lens above a chip at working distance WD; theta is the half-aperture angle from the chip to the lens edge; an LED off to the side shines on the chip">
+  <rect width="520" height="420" fill="#ffffff"/>
+  <!-- lens -->
+  <path d="M130 60 Q 280 10 430 60 Q 280 110 130 60 Z" fill="#eef4f8" stroke="#555" stroke-width="1.5"/>
+  <text x="445" y="66" fill="#185a7d">lens</text>
+  <!-- optical axis (WD) and marginal ray -->
+  <line x1="280" y1="85" x2="280" y2="330" stroke="#185a7d" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>
+  <line x1="280" y1="330" x2="420" y2="70" stroke="#185a7d" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>
+  <text x="232" y="214" fill="#185a7d">WD</text>
+  <!-- theta arc -->
+  <path d="M280 270 A 60 60 0 0 1 308.5 277.2" fill="none" stroke="#185a7d" stroke-width="1.5"/>
+  <text x="287" y="262" fill="#185a7d" font-size="20">θ</text>
+  <!-- LED and illumination -->
+  <rect x="68" y="150" width="24" height="24" rx="4" fill="#111"/>
+  <circle cx="80" cy="162" r="7" fill="#7ac943"/>
+  <text x="58" y="138" fill="#185a7d">LED</text>
+  <line x1="96" y1="178" x2="250" y2="312" stroke="#185a7d" stroke-width="2" stroke-dasharray="10 7"/>
+  <path d="M258 319 L 236 312 L 249 298 Z" fill="#185a7d"/>
+  <!-- chip -->
+  <path d="M280 330 L 330 365 L 280 400 L 230 365 Z" fill="#185a7d"/>
+  <text x="342" y="372" fill="#185a7d">chip</text>
+</svg>

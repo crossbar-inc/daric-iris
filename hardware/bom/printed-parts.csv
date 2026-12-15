@@ -1,0 +1,30 @@
+path_in_stl,purpose,material,infill,supports,qty_notes
+"led-controller/Arm_v8_{40,45,50,56}mm.stl",Holds a 3528 LED (inner position used); several lengths; drill servo-arm holes to 2 mm,ABS,high infill,yes,per arm
+"led-controller/Arm3W_half_{40,45,50,56}.stl",Holds a 3 W LED with half its heat sink removed,ABS,high infill,yes,optional
+led-controller/AxleHolderV3.stl,Holds middle gear axle; limit switches mount on top,PLA+,high strength,,
+led-controller/BackServoHolder.stl,Rear mount for CR servo,PLA+,high strength,,
+led-controller/BasePlate_V7tabs.stl,Screws to Table; holds most other parts,PLA+,high strength,,
+led-controller/Biggear_v4.stl,Largest gear; carries L1/L2 servos and arms,PLA+,high strength,,
+led-controller/Bonker.stl,Hits the limit switch,PLA+,solid,,2 (one mirrored)
+led-controller/BoxBottom_v3.stl,Control box bottom; PCB and banana-plug inputs,PLA+,high strength,,
+led-controller/BoxLid_onebody.stl,Control box lid with raised lettering and DevCon8 logo,PLA+,high strength,,colour change for last layers
+led-controller/BoxMiddle_V5.stl,Control box middle section,PLA+,high strength,,
+led-controller/FrontServoHolder.stl,Front bracket for CR servo,PLA+,high strength,,
+led-controller/Jiglogo_v2.3mf,Jig that positions the Dabao board,PLA+,,,
+led-controller/Jiglogo_v2_Bambufile.3mf,"Bambu Studio file of the jig, separate bodies for colour",PLA+,,,
+led-controller/MiddleGear_V2.stl,Gear between BigGear and ServoGear,PLA+,high strength,,
+led-controller/Roller.stl,Keeps servo cable sleeve off BigGear edge,PLA+,,,
+led-controller/ServoGearv2_4p4_2p8.stl,Gear on CR servo; epoxy onto splines,PLA+,solid,,
+led-controller/Table.stl,Raises baseplate; room for pillar stand,PLA+,,,
+led-controller/Table_foot.stl,Supports Table,PLA+,,,2
+"led-controller/TPU_{9,12}wide_v3.stl",Strain reliefs on control box edges (9- and 12-wire widths),TPU,"solid, 0.6 mm nozzle",,2 of each
+led-controller/WH1_v3.stl,Wire harness beside servo on BigGear,PLA+,solid,,
+led-controller/WH2post_V3.stl,Wire harness post on BigGear,PLA+,high strength,,
+led-controller/WH2ring_v6.stl,Rotating wire harness ring,PLA+,high strength,,
+led-controller/WireCover.stl,Cosmetic rear cover,PLA+,,,
+flashlight/Flashlight_Back_v2.stl,Flashlight body (optional),PLA+,,,
+flashlight/Flashlight_Box.3mf,Flashlight battery box (optional),PLA+,,,
+flashlight/Flashlight_front_v3_short.stl,"Front, wide beam (optional)",PLA+,,,
+flashlight/Flashlight_Front_v2_long.stl,"Front, narrow beam (optional)",PLA+,,,
+flashlight/Flashlight_LEDholder_v3.stl,Holds 3 W LED (optional),ABS,100% infill,,
+flashlight/FlashlightBoxLid.stl,Battery box lid (optional),PLA+,,,

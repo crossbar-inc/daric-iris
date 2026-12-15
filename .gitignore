@@ -38,3 +38,10 @@ dist/
 *.key
 *.pem
 *.pwd
+
+# Docs site build output
+/site/
+
+# Camera vendor SDK for software/capture: licensed separately, never commit
+software/capture/miicam.py
+software/capture/miicam.dll
