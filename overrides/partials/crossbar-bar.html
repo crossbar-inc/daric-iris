@@ -1,17 +1,31 @@
-{#- Mirrors the main navigation on crossbar-inc.com. TODO: check each URL below against the live site menu (Ostros, Devcon 8, Dabao Hackathon and Blog are guesses). Update here whenever the main menu changes. -#}
+{#- Mirrors the main navigation on crossbar-inc.com. Update the links here whenever the main site's menu changes. -#}
 <div class="cb-bar">
   <div class="cb-bar__inner">
-    <a class="cb-bar__logo" href="https://crossbar-inc.com" aria-label="Crossbar home">
-      {#- TODO: replace with the Crossbar logo: put it at docs/img/crossbar-logo.svg and use <img src="{{ 'img/crossbar-logo.svg' | url }}" alt="Crossbar"> -#}
-      <span>CROSSBAR</span>
-    </a>
+    <a class="cb-bar__logo" href="https://crossbar-inc.com"><img src="{{ 'img/crossbar-logo.svg' | url }}" alt="Crossbar home" width="120" height="41"></a>
     <nav class="cb-bar__nav" aria-label="Crossbar">
       <a href="https://crossbar-inc.com">Home</a>
+      <div class="cb-bar__menu">
+        <button type="button" aria-haspopup="true">Daric</button>
+        <div class="cb-bar__drop">
+          {#- TODO: add once the page exists: <a href="https://crossbar-inc.com/pages/daric">Overview</a> -#}
+          <a href="https://crossbar-inc.com/pages/iris">Verify your chip (IRIS)</a>
+        </div>
+      </div>
       <a href="https://crossbar-inc.com/pages/ostros">Ostros</a>
-      <a href="https://crossbar-inc.com/pages/devcon-8">Devcon 8</a>
-      <a href="https://crossbar-inc.com/pages/dabao-hackathon">Dabao Hackathon</a>
-      <a href="{{ config.site_url }}" aria-current="page">Developers</a>
-      <a href="https://crossbar-inc.com/blogs/news">Blog</a>
+      <div class="cb-bar__menu cb-bar__menu--current">
+        <button type="button" aria-haspopup="true">Developers</button>
+        <div class="cb-bar__drop">
+          <a href="{{ config.site_url }}" aria-current="page">IRIS developer docs</a>
+        </div>
+      </div>
+      <div class="cb-bar__menu">
+        <button type="button" aria-haspopup="true">Events</button>
+        <div class="cb-bar__drop">
+          <a href="https://crossbar-inc.com/pages/dabao-hackathon">Dabao Hackathon</a>
+          <a href="https://crossbar-inc.com/pages/devcon-8">Devcon 8</a>
+        </div>
+      </div>
+      <a href="https://crossbar-inc.com/blogs/all">News</a>
     </nav>
     <div class="cb-bar__icons">
       <a href="https://crossbar-inc.com/account" aria-label="Account">

@@ -31,9 +31,15 @@
 .cb-bar__logo { font-weight: 700; font-size: 1rem; letter-spacing: 0.02em; color: #374151; text-decoration: none; }
 .cb-bar__logo img { height: 2.2rem; display: block; }
 .cb-bar__nav { display: flex; flex-wrap: wrap; gap: 0.2rem; font-size: 0.85rem; font-weight: 500; }
-.cb-bar__nav a { padding: 0.35rem 0.7rem; border-radius: 0.4rem; color: #1F2937; text-decoration: none; }
-.cb-bar__nav a:hover { background: #F3F4F6; }
-.cb-bar__nav a[aria-current="page"] { background: #F3F4F6; color: #111827; }
+.cb-bar__nav > a, .cb-bar__menu > button { padding: 0.35rem 0.7rem; border-radius: 0.4rem; color: #1F2937; text-decoration: none; font: inherit; background: none; border: 0; cursor: pointer; }
+.cb-bar__nav > a:hover, .cb-bar__menu > button:hover, .cb-bar__menu--current > button { background: #F3F4F6; color: #111827; }
+/* dropdowns: open on hover or keyboard focus, like the main site */
+.cb-bar__menu { position: relative; }
+.cb-bar__drop { display: none; position: absolute; left: 0; top: 100%; z-index: 10; min-width: 12rem; padding: 0.4rem; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 0.8rem; box-shadow: 0 8px 24px rgba(17, 24, 39, 0.08); }
+.cb-bar__menu:hover .cb-bar__drop, .cb-bar__menu:focus-within .cb-bar__drop { display: block; }
+.cb-bar__drop a { display: block; padding: 0.5rem 0.7rem; border-radius: 0.4rem; color: #1F2937; text-decoration: none; white-space: nowrap; }
+.cb-bar__drop a:hover, .cb-bar__drop a[aria-current="page"] { background: #F3F4F6; color: #111827; }
+.cb-bar { position: relative; z-index: 5; }
 .cb-bar__icons { margin-left: auto; display: flex; gap: 0.6rem; }
 .cb-bar__icons a { display: inline-flex; padding: 0.35rem; color: #1F2937; }
 @media screen and (min-width: 100em) { .cb-bar__inner { max-width: 76rem; } }

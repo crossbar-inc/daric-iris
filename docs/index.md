@@ -17,6 +17,8 @@ hide:
 
 Silicon is transparent at about 1050 nm. A camera fitted with a longpass filter looks at the chip while 1050 nm LEDs light it from the side. Internal features only light up from specific angles, so the rig steps the LEDs through a fixed sequence of positions and takes a picture at each. IRIS was developed by [Bunnie Huang](https://www.bunniestudios.com/blog/2023/infra-red-in-situ-iris-inspection-of-silicon/); these docs cover our version.
 
+Why it matters: for Daric, Crossbar publishes the chip's design alongside reference images, so you can check that the chip on your board is the one we released, without opening it. New to IRIS? [Start with the story](https://crossbar-inc.com/pages/iris), or read [Bunnie's IRIS project](https://bunnie.org/iris/).
+
 <div class="grid cards" markdown>
 
 -   :material-wrench-outline:{ .lg .middle } **Build the rig**
