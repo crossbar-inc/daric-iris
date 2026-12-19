@@ -35,6 +35,7 @@ IMAGE_ALLOW: set[str] = {
     "docs/img/biggear-arms-harness.jpg",
     "docs/img/control-box-lid.jpg",
     "docs/img/control-box-pcb.jpg",
+    "docs/img/crossbar-logo.svg",
     "docs/img/flashlight-assembled.jpg",
     "docs/img/full-setup.jpg",
     "docs/img/lighting-coordinates.svg",
