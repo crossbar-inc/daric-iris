@@ -24,6 +24,8 @@
 [data-md-color-scheme="slate"] .md-header,
 [data-md-color-scheme="slate"] .md-tabs { border-color: #2A2C31; background: #1A1B1F; }
 .md-tabs__link--active, .md-tabs__item--active .md-tabs__link { color: #111827; }
+[data-md-color-scheme="slate"] .md-tabs { color: #D1D5DB; }
+[data-md-color-scheme="slate"] .md-tabs__link--active, [data-md-color-scheme="slate"] .md-tabs__item--active .md-tabs__link { color: #FFFFFF; }
 
 /* Crossbar site bar */
 .cb-bar { background: #FFFFFF; border-bottom: 1px solid #E5E7EB; font-family: "DM Sans", system-ui, sans-serif; }
@@ -47,8 +49,9 @@
 /* headings: tight like the main site */
 .md-typeset h1 { font-weight: 700; letter-spacing: -0.03em; color: var(--md-default-fg-color); }
 .md-typeset h2 { font-weight: 700; letter-spacing: -0.015em; }
+.md-typeset .iris-caption { margin-top: -0.4rem; font-size: 0.7rem; color: var(--md-default-fg-color--light); }
 .iris-lead { font-size: 1.05rem; color: var(--md-default-fg-color--light); }
-.md-typeset .md-button { border-radius: 999px; font-weight: 600; }
+.md-typeset .md-button { border-radius: 999px; font-weight: 600; margin: 0 0.2rem 0.4rem 0; }
 .md-typeset .md-button--primary { background: #C2410C; border-color: #C2410C; color: #FFFFFF; }
 
 /* keep part file names on one line in tables */

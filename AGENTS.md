@@ -4,9 +4,9 @@ Context for AI coding agents working in this repository. Humans: start with [REA
 
 ## What this repo is
 
-Three parts of CrossBar's IRIS (Infra-Red, In Situ) chip inspection work, shown at DevCon8 in November 2026:
+Three parts of CrossBar's IRIS (Infra-Red, In Situ) chip inspection work, introduced at Devcon 8 in November 2026. `docs/manual-setup.md` separately describes Bunnie Huang's low-cost manual setup, which does not use the rig's camera or software:
 
-1. **The capture rig** (`hardware/`, `software/firmware/`, `software/capture/`): printed parts, PCB, parts lists, Arduino sketch and camera capture program.
+1. **The automated capture rig** (`hardware/`, `software/firmware/`, `software/capture/`): printed parts, PCB, parts lists, Arduino sketch and camera capture program.
 2. **IRIS Fusion** (`software/iris-fusion/`): Python + Rust application that fuses a capture, verifies pixel provenance and overlays the layout reference.
 3. **The Daric layout reference** (`gds/daric-gds.zip`): processed layout masks with a fixed SHA-256.
 
@@ -23,7 +23,7 @@ The captured images are **not** here. They are in the Hugging Face dataset [Mark
 | `software/capture/ir_capture.py` | Camera live view and capture (Windows) | Needs the vendor SDK files `miicam.py` and `miicam.dll`, which are **not** in the repo and must not be committed. |
 | `software/iris-fusion/` | IRIS Fusion | Has its own README, `pyproject.toml`, `uv.lock`, Rust crate in `native/`, and tests. |
 | `gds/` | Layout reference ZIP + checksum | Allow-listed by path **and** SHA-256 in the hygiene check. Don't modify. |
-| `docs/` | Docs site source (MkDocs Material) | Published to docs.crossbar-inc.com/daric-iris/. Nav in `mkdocs.yml`. |
+| `docs/` | Docs site source (MkDocs Material) | Published to crossbar-inc.github.io/daric-iris/. Nav in `mkdocs.yml`. |
 | `tutorials/`, `examples/` | IRIS Fusion walkthrough and synthetic example | Linked from the docs site as GitHub pages. |
 | `tools/build_hf_metadata.py` | Builds the dataset's `metadata.jsonl` | |
 | `tools/mkdocs_hooks.py` | Docs build hook | Rewrites links that leave `docs/` to GitHub URLs. |

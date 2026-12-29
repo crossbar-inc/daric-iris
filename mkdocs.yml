@@ -1,6 +1,6 @@
 site_name: IRIS docs
-site_description: Build your own IRIS chip inspection rig, analyze captures with IRIS Fusion, and browse the DevCon8 images
-site_url: https://docs.crossbar-inc.com/daric-iris/
+site_description: Build a manual or automated IRIS setup, analyze captures with IRIS Fusion, and browse example images
+site_url: https://crossbar-inc.github.io/daric-iris/
 repo_url: https://github.com/crossbar-inc/daric-iris
 repo_name: crossbar-inc/daric-iris
 edit_uri: edit/main/docs/
@@ -42,8 +42,8 @@ plugins:
   - search
   - llmstxt:
       markdown_description: >
-        Build notes, code and data for the IRIS (Infra-Red, In-Situ) chip inspection work CrossBar
-        showed at DevCon8: the rig that captures 1050 nm images of unopened chips, the IRIS Fusion
+        Build notes, code and data for IRIS (Infra-Red, In Situ) chip inspection: a manual setup, the
+        automated rig that captures 1050 nm images of unopened chips, the IRIS Fusion
         analysis software, and the Daric layout reference. Code and design files are in
         https://github.com/crossbar-inc/daric-iris; about 220 runs of images (CC0) are in the
         Hugging Face dataset MarkDavisCBCB/DevCon8_IRIS_images.
@@ -56,7 +56,9 @@ plugins:
           - rig/lighting.md
           - why-images.md
           - daric-chip-overview.md
-        Build the rig:
+        Build a setup:
+          - manual-setup.md
+          - automated-rig.md
           - rig/printed-parts.md
           - rig/hardware.md
           - rig/electronics.md
@@ -99,11 +101,14 @@ nav:
       - Lighting geometry: rig/lighting.md
       - Why the images look this way: why-images.md
       - The Daric chip: daric-chip-overview.md
-  - Build the rig:
-      - 3D-printed parts: rig/printed-parts.md
-      - Hardware and fasteners: rig/hardware.md
-      - Electronics and power: rig/electronics.md
-      - Setup and alignment: rig/setup.md
+  - Build a setup:
+      - "DIY at home: Manual setup": manual-setup.md
+      - "Higher demand: Automated rig":
+          - Automated rig overview: automated-rig.md
+          - 3D-printed parts: rig/printed-parts.md
+          - Hardware and fasteners: rig/hardware.md
+          - Electronics and power: rig/electronics.md
+          - Setup and alignment: rig/setup.md
   - Capture and analyze:
       - Capture software: rig/capture.md
       - "IRIS Fusion: method": iris-methodology.md
@@ -115,4 +120,4 @@ nav:
   - More:
       - Lessons and next steps: lessons.md
       - References: references.md
-      - DevCon8 slides outline: slides-outline.md
+      - Devcon 8 slides outline: slides-outline.md

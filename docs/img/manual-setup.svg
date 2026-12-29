@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 430" role="img" aria-label="Manual IRIS setup: a microscope camera on a stand above the chip, and an infrared LED moved by hand">
+<style>.w{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.k{fill:#141110}.o{stroke:#E4703A}.m{fill:#E4703A;fill-opacity:.35;stroke:none}.n{fill:#E4703A;stroke:none}text{font:700 15px "DM Sans",system-ui,sans-serif;fill:#141110;stroke:none;text-anchor:middle}</style>
+<rect width="600" height="430" rx="16" fill="#141110"/>
+<g class="w">
+<path class="m" d="M432 176 460 204 322 352 262 344Z"/>
+<path d="M88 372h78M118 372V56M127 120h117"/><rect class="k" x="109" y="108" width="18" height="24" rx="4"/>
+<g transform="translate(276 86) scale(1.25)"><rect class="k" x="-26" width="52" height="66" rx="11"/><path d="M-26 20h52"/><path class="k" d="M-18 66l7 22h22l7-22"/></g>
+<g transform="translate(292 342) scale(1.25)"><path class="k" d="M-86 12h172l16 12h-204z"/><path class="k o" d="M-26 0h52l8 11h-68z"/></g>
+<g transform="translate(444 192) rotate(-45) scale(1.5)"><path class="k o" d="M0-11 14-15V15L0 11Z"/><rect class="k" x="14" y="-13" width="46" height="26" rx="7"/></g>
+<path class="o" stroke-dasharray="3 9" d="M514 156c10 60 4 112-26 160"/><path class="o" d="M478 304l9 14 14-9"/>
+</g>
+<g class="n"><circle cx="330" cy="112" r="15"/><circle cx="530" cy="112" r="15"/><circle cx="118" cy="34" r="15"/><circle cx="292" cy="396" r="15"/></g>
+<text x="330" y="117.5">1</text><text x="530" y="117.5">2</text><text x="118" y="39.5">3</text><text x="292" y="401.5">4</text>
+</svg>

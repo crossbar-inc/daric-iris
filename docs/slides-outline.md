@@ -1,10 +1,10 @@
 ---
-description: Outline of the IRIS talk CrossBar gave at DevCon8, November 2026.
+description: Outline of the IRIS talk CrossBar gave at Devcon 8, November 2026.
 ---
 
-# DevCon8 slides: outline
+# Devcon 8 slides: outline
 
-Outline of `20261105_IRIS_long`, the IRIS talk given at DevCon8 in November 2026. The full slides are attached as a PDF to the [repository's releases](https://github.com/crossbar-inc/daric-iris/releases).
+Outline of `20261105_IRIS_long`, the IRIS talk given at Devcon 8 in November 2026. The full slides are attached as a PDF to the [repository's releases](https://github.com/crossbar-inc/daric-iris/releases).
 
 ## 1. The problem: open-source chips you can't build yourself
 
@@ -23,7 +23,7 @@ Outline of `20261105_IRIS_long`, the IRIS talk given at DevCon8 in November 2026
 ## 3. Trust models
 
 - In software, anyone can repeat the whole build. In chips, everything is closed, and even open sources don't prove a match to the part in hand.
-- **Trust the vendor:** the vendor publishes a reference image and the user compares against it with IRIS. Crossbar has done this, alongside published RTL. It is a big step, but not trustless: the user can't check how the image was made from the sources.
+- **Trust the vendor:** the vendor publishes a reference image and the user compares against it with IRIS. CrossBar has done this, alongside published RTL. It is a big step, but not trustless: the user can't check how the image was made from the sources.
 - **Open everything to GDS II:** this would reveal foundry specifications worth billions, and open tooling isn't mature enough for production.
 - **Pseudo-GDS "quilt":** use the standard high-volume flow, and extract enough from the netlist to formally tie the reference image to the source RTL. Promising, and under active work with collaborators.
 - **Research directions:** checkable equivalence witnesses (SAT/DRAT) from mature EDA tools, and photogrammetry-style use of many light positions to raise resolution.

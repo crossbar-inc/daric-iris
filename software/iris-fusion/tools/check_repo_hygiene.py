@@ -31,6 +31,7 @@ SECRET_NAME = re.compile(r"(password|passwd|secret|credential|\.env$)", re.IGNOR
 # Reviewed tutorial screenshot, branding and code-generated UI glyphs.
 IMAGE_ALLOW: set[str] = {
     # Docs site photos (resized to 1600 px) and diagrams, reviewed with the rig documentation.
+    "docs/img/automated-rig.svg",
     "docs/img/baseplate-top-bearing.jpg",
     "docs/img/biggear-arms-harness.jpg",
     "docs/img/control-box-lid.jpg",
@@ -39,6 +40,7 @@ IMAGE_ALLOW: set[str] = {
     "docs/img/flashlight-assembled.jpg",
     "docs/img/full-setup.jpg",
     "docs/img/lighting-coordinates.svg",
+    "docs/img/manual-setup.svg",
     "docs/img/optics-geometry.svg",
     "docs/img/rig-under-camera.jpg",
     "assets/screenshots/processed-fusion.png",  # tutorial screenshot of the generated capture

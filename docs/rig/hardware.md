@@ -5,6 +5,9 @@ Besides the [printed parts](printed-parts.md) and the [optics](optics.md#optical
 !!! note "Links change"
     These are the exact listings we bought from. Marketplace listings change, and the same listing can arrive with different dimensions (see the lazy Susan below). Treat them as examples.
 
+!!! note "These are the parts we used"
+    Most cameras can work, but our capture program needs a camera that uses the ToupTek SDK. We used the same model as in Bunnie's microscope rig. It costs more than you need to spend. To check a chip at low cost, use the [manual setup](../manual-setup.md).
+
 ## Parts
 
 | Part | What we used | Notes |

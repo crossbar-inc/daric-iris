@@ -1,21 +1,21 @@
 ---
-description: Where the DevCon8 IRIS images are, how the files are named, and how to load them.
+description: Where the Devcon 8 IRIS images are, how the files are named, and how to load them.
 ---
 
 # Dataset
 
-About 220 runs captured with this rig, from DevCon8 participants' chips in Mumbai and from trial runs in the weeks before, are on Hugging Face under CC0 (public domain):
+About 220 runs captured with our automated rig, from Devcon 8 participants' chips in Mumbai and from trial runs in the weeks before, are on Hugging Face under CC0 (public domain):
 
 **[MarkDavisCBCB/DevCon8_IRIS_images](https://huggingface.co/datasets/MarkDavisCBCB/DevCon8_IRIS_images)** (about 37.6 GB)
 
 The dataset card there is the full guide to the files. This page is a summary.
 
-!!! tip "Were you at DevCon8?"
+!!! tip "Were you at Devcon 8?"
     If we gave you a run number, your board's images are in the folder under `captures/` that starts with that number.
 
 ## Example run 0160
 
-Run `0160`, captured on 4 November 2026 during DevCon8, is a complete sweep with the sketch in this repo: 15 pictures.
+Run `0160`, captured on 4 November 2026 during Devcon 8, is a complete sweep with the sketch in this repo: 15 pictures.
 
 | Image | Tag | Light |
 |---|---|---|

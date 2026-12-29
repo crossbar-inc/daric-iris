@@ -1,6 +1,9 @@
 # 3D-printed parts
 
-The rig, which we call the LED controller, holds a Dabao board in a consistent position and moves LEDs around it to repeatable, preset positions. This page lists every printed part. The same list is in [`bom/printed-parts.csv`](https://github.com/crossbar-inc/daric-iris/blob/main/hardware/bom/printed-parts.csv).
+These are the printed parts for the [automated rig](../automated-rig.md). The main assembly, which we call the LED controller, holds a Dabao board in a consistent position and moves LEDs around it to preset positions. This page lists every printed part. The same list is in [`bom/printed-parts.csv`](https://github.com/crossbar-inc/daric-iris/blob/main/hardware/bom/printed-parts.csv).
+
+!!! note "Use these files as a starting point"
+    We do not recommend printing these exact parts. If you build a rig, adapt the design and use a stepper motor to turn the plate. [Lessons](../lessons.md) explains why.
 
 ## Print settings
 
@@ -28,7 +31,7 @@ The files are in [`stl/led-controller/`](https://github.com/crossbar-inc/daric-i
 | `Biggear_v4.stl` | The largest gear; carries the L1/L2 servos and arms | PLA+, high strength |
 | `Bonker.stl` | Hits the limit switch. You need two, one mirrored. | PLA+, solid |
 | `BoxBottom_v3.stl` | Control box bottom, with room for the PCB and banana-plug inputs | PLA+, high strength |
-| `BoxLid_onebody.stl` | Control box lid with raised lettering and the DevCon8 logo. Change filament colour for the last few layers to make the letters stand out. | PLA+, high strength |
+| `BoxLid_onebody.stl` | Control box lid with raised lettering and the Devcon 8 logo. Change filament colour for the last few layers to make the letters stand out. | PLA+, high strength |
 | `BoxMiddle_V5.stl` | Middle section of the control box | PLA+, high strength |
 | `FrontServoHolder.stl` | Front bracket for the CR servo; larger, to make room for the gear | PLA+, high strength |
 | `Jiglogo_v2.3mf` | Jig in the centre of the machine that positions the Dabao board | PLA+ |

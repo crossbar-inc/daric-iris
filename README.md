@@ -1,23 +1,25 @@
 # Daric IRIS
 
-**[Docs](https://docs.crossbar-inc.com/daric-iris/) · [DevCon8 images (Hugging Face)](https://huggingface.co/datasets/MarkDavisCBCB/DevCon8_IRIS_images) · [DevCon8 talk](https://www.youtube.com/watch?v=eNBqDjiDfSc) · [Crossbar](https://crossbar-inc.com)**
+**[Docs](https://crossbar-inc.github.io/daric-iris/) · [Devcon 8 images (Hugging Face)](https://huggingface.co/datasets/MarkDavisCBCB/DevCon8_IRIS_images) · [Devcon 8 talk](https://www.youtube.com/watch?v=eNBqDjiDfSc) · [CrossBar](https://crossbar-inc.com)**
 
-Infra-Red, In Situ (IRIS) inspection uses infrared light to image structures through a chip's silicon without opening it. This repository has everything CrossBar used to do this for Daric, its first Secure Processing Unit, at DevCon8 in November 2026:
+Infra-Red, In Situ (IRIS) inspection uses infrared light to image structures through a chip's silicon without opening it. CrossBar uses it to inspect Daric, its first Secure Processing Unit. This repository covers:
 
-- **The capture rig:** build your own. A fixed camera looks at the chip while 1050 nm LEDs on servo arms step through a fixed sequence of lighting angles. Arduino firmware, capture software, 3D-printed parts, PCB and parts lists.
+- **A manual setup:** the low-cost way to check a chip, based on Bunnie Huang's home setup. You need a camera without its infrared filter and an infrared LED. [Guide](docs/manual-setup.md)
+- **The automated rig:** a fixed camera looks at the chip while 1050 nm LEDs on servo arms step through a fixed sequence of lighting angles. Arduino firmware, capture software, 3D-printed parts, PCB and parts lists.
 - **IRIS Fusion:** software that fuses a capture into composite images, traces every fused pixel back to the picture it came from, and overlays the design layout.
 - **The Daric layout reference:** a processed layout of the chip for comparison.
 
-DevCon8 participants let us image their own chips with the rig. Those images, about 220 runs, are public on [Hugging Face](https://huggingface.co/datasets/MarkDavisCBCB/DevCon8_IRIS_images) under CC0. [Run 0160](https://huggingface.co/datasets/MarkDavisCBCB/DevCon8_IRIS_images/tree/main/captures/0160_exp946ms_gain457pct_20261104_202256) is a complete 15-picture sweep and a good first input.
+About 220 runs from the rig are public on [Hugging Face](https://huggingface.co/datasets/MarkDavisCBCB/DevCon8_IRIS_images) under CC0. They include our trial runs and participants' own chips from Devcon 8, the Ethereum developer conference where we introduced the rig in November 2026. [Run 0160](https://huggingface.co/datasets/MarkDavisCBCB/DevCon8_IRIS_images/tree/main/captures/0160_exp946ms_gain457pct_20261104_202256) is a complete 15-picture run and a good first input.
 
-![The DevCon8 IRIS rig: camera on a pillar stand above the rotating LED plate, with the control box beside it](docs/img/full-setup.jpg)
+![The automated IRIS rig: camera on a pillar stand above the rotating LED plate, with the control box beside it](docs/img/full-setup.jpg)
 
 ## Start here
 
-- **Build a rig:** [docs: 3D-printed parts](https://docs.crossbar-inc.com/daric-iris/rig/printed-parts/) → hardware → electronics → setup.
-- **Capture:** flash [`software/firmware`](software/firmware/README.md) to an Arduino Nano and run [`software/capture/ir_capture.py`](software/capture/README.md) on a Windows PC.
+- **Build a manual setup:** [docs: Manual setup](docs/manual-setup.md).
+- **Build the automated rig:** [docs: overview](docs/automated-rig.md) → [3D-printed parts](https://crossbar-inc.github.io/daric-iris/rig/printed-parts/) → hardware → electronics → setup.
+- **Capture with the automated rig:** flash [`software/firmware`](software/firmware/README.md) to an Arduino Nano and run [`software/capture/ir_capture.py`](software/capture/README.md) on a Windows PC.
 - **Analyze:** install [IRIS Fusion](software/iris-fusion/README.md) and follow the first inspection below, using example run 0160 or the [synthetic example](examples/README.md).
-- **Understand the results:** [Why the images look this way](https://docs.crossbar-inc.com/daric-iris/why-images/) and [known limitations](docs/limitations.md).
+- **Understand the results:** [Why the images look this way](https://crossbar-inc.github.io/daric-iris/why-images/) and [known limitations](docs/limitations.md).
 
 ## First inspection with IRIS Fusion
 
@@ -46,7 +48,7 @@ DevCon8 participants let us image their own chips with the rig. Those images, ab
 | [software/capture](software/capture/README.md) | `ir_capture.py`: live view and raw 12-bit capture from the camera, triggered by the Arduino (Windows) |
 | [software/iris-fusion](software/iris-fusion/README.md) | Desktop application, CLI, Rust kernels, tests, packaging and source provenance |
 | [gds](gds/README.md) | Daric reference ZIP, layer and coordinate conventions, checksum |
-| [docs](docs/index.md) | Source of the [docs site](https://docs.crossbar-inc.com/daric-iris/): rig build guide, [inspection method](docs/iris-methodology.md), [chip background](docs/daric-chip-overview.md), [limitations](docs/limitations.md) |
+| [docs](docs/index.md) | Source of the [docs site](https://crossbar-inc.github.io/daric-iris/): rig build guide, [inspection method](docs/iris-methodology.md), [chip background](docs/daric-chip-overview.md), [limitations](docs/limitations.md) |
 | [tutorials](tutorials/README.md) | Acquisition through evidence export and interpretation |
 | [examples](examples/README.md) | Reproducible five-image synthetic capture and expected verification result |
 | [tools](tools/) | `build_hf_metadata.py` for the dataset viewer; docs build hook |
@@ -56,6 +58,6 @@ AI coding agents: see [AGENTS.md](AGENTS.md).
 ## Distribution and attribution
 
 IRIS Fusion and its associated software documentation are available under the [MIT License](LICENSE). The Daric layout data has separate [usage terms](gds/README.md#usage-terms). The license for the rig's hardware files (`hardware/`) and its firmware and capture software (`software/firmware`, `software/capture`) is still being chosen. <!-- TODO: e.g. CERN-OHL-P-2.0 for hardware/, and confirm MIT covers software/firmware and software/capture -->
-The DevCon8 images on Hugging Face are CC0. CrossBar branding is outside the software license. Bundled third-party components retain their own [licenses and notices](software/iris-fusion/packaging/THIRD_PARTY_NOTICES.txt).
+The Devcon 8 images on Hugging Face are CC0. CrossBar branding is outside the software license. Bundled third-party components retain their own [licenses and notices](software/iris-fusion/packaging/THIRD_PARTY_NOTICES.txt).
 
 See the [contribution guide](CONTRIBUTING.md), [citation metadata](CITATION.cff) and [changelog](CHANGELOG.md).

@@ -1,6 +1,6 @@
 # Lighting geometry
 
-Features inside the chip only light up when the light arrives from very specific angles. That makes IRIS hard to demonstrate with a handheld flashlight: you can spend a long time moving the light around and see nothing. The DevCon8 rig solves this by moving LEDs through a fixed sequence of precise, repeatable positions that are known to show detail.
+Features inside the chip only light up when the light arrives from very specific angles. With a handheld light, as in the [manual setup](../manual-setup.md), finding those angles takes patience: you can spend a long time moving the light around before you see anything. The automated rig solves this by moving LEDs through a preset sequence of positions that are known to show detail.
 
 ## Why not copy the Jubilee light source?
 
